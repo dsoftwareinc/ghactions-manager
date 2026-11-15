@@ -99,7 +99,8 @@ to receive a discount code.
 
 - **Actions dashboard** for the organization (or user) that owns the repository: which of its recently pushed
   repositories have a failing default branch, where runs are in progress or waiting for a runner, and whether the
-  self-hosted runners are online, busy or offline.
+  self-hosted runners are online, busy or offline. Double-click a repository to list the runs it has in progress and
+  queued.
 
 ### Repository settings (license required)
 
@@ -198,15 +199,14 @@ Prefer a sidebar? Dock the tool window to the side and the three panels stack ve
 
 ### Dispatch a workflow with inputs
 
-Every `workflow_dispatch` input gets the right control — a checkbox for a boolean, a dropdown for a choice or an
-environment:
+Declare the inputs under `workflow_dispatch` as usual:
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/workflow-with-inputs.jpg" alt="A workflow file declaring workflow_dispatch inputs"/></td>
-    <td width="50%"><img src="docs/workflow-dispatch.jpg" alt="The dispatch dialog rendering each input with the right control"/></td>
-  </tr>
-</table>
+<img src="docs/workflow-with-inputs.png" alt="A workflow file declaring workflow_dispatch inputs"/>
+
+The dialog gives each input the right control — a checkbox for a boolean, a dropdown for a choice or an environment —
+runs the workflow on the branch or tag you choose, and starts from the values you sent last time:
+
+<img src="docs/dispatch-workflow.png" alt="The Dispatch Workflow dialog — the branch or tag to run on, a control for each input, and the option to remember the values" width="545"/>
 
 ### Approve deployments
 
@@ -218,12 +218,12 @@ Secrets, variables, environments and caches without opening the browser:
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/RepoSettings-repo-secrets.jpg" alt="Repository secrets — add, replace, or delete; values are write-only"/></td>
-    <td width="50%"><img src="docs/RepoSettings-env-settings.jpg" alt="Environment settings — variables, protection rules, and deployment branch policies"/></td>
+    <td width="50%"><img src="docs/RepoSettings-repo-secrets.png" alt="Repository secrets — add, replace, or delete; values are write-only"/></td>
+    <td width="50%"><img src="docs/RepoSettings-env-settings.png" alt="Environment settings — variables, protection rules, and deployment branch policies"/></td>
   </tr>
 </table>
 
-<img src="docs/RepoSettings-actions-cache.jpg" alt="GitHub Actions caches — browse by branch, see sizes and storage usage, and delete entries"/>
+<img src="docs/RepoSettings-actions-cache.png" alt="GitHub Actions caches — browse by branch, see sizes and storage usage, and delete entries"/>
 
 ### Actions dashboard
 
@@ -231,6 +231,10 @@ The owner's most recently pushed repositories at a glance — default-branch CI,
 organization's self-hosted runners:
 
 <img src="docs/org-dashboard.png" alt="Actions dashboard — each repository's default-branch CI, runs in progress and queued, and the last push"/>
+
+Double-click a repository to list its runs in progress and queued below:
+
+<img src="docs/org-dashboard-details.png" alt="Actions dashboard with the runs in progress and queued of the double-clicked repository listed below the repositories"/>
 
 ### Workflow file checks
 
@@ -252,7 +256,7 @@ An outdated action is highlighted, and a quick-fix bumps it:
 Use a custom token, choose the layout and the refresh interval, and pick the GitHub account (or hide the tab) for each
 repository:
 
-<img src="docs/plugin-settings.jpg" alt="Plugin settings — custom API token, layout options, and per-repository GitHub account assignment"/>
+<img src="docs/plugin-settings.png" alt="Plugin settings — custom API token, layout options, and per-repository GitHub account assignment"/>
 
 ## Built for GitHub Enterprise and corporate networks
 
