@@ -68,7 +68,8 @@ to receive a discount code.
 - **Jobs as a tree**: matrix and reusable-workflow jobs are grouped under their parent, each group showing a combined
   status.
 - **Step-by-step logs** in a real editor console: fold steps, search with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd>, soft-wrap.
-  A running job shows its steps as they progress.
+  Errors and warnings are coloured, <kbd>F2</kbd> jumps to the next error, timestamps are a toggle away, and the
+  full log can be copied or saved to a file. A running job shows its steps as they progress.
 - **Details on hover**: what triggered a run, its attempt and duration; a job's runner, labels, branch, commit and
   timing.
 - **From wherever you are**: *Show in GitHub Actions* on a commit in the Git log, *Show Runs* in the toolbar above a
@@ -94,6 +95,12 @@ to receive a discount code.
   runs.
 - **Links**: open the workflow file of a run, and create a GitHub link to the selected lines of any file.
 
+### Across repositories (license required)
+
+- **Actions dashboard** for the organization (or user) that owns the repository: which of its recently pushed
+  repositories have a failing default branch, where runs are in progress or waiting for a runner, and whether the
+  self-hosted runners are online, busy or offline.
+
 ### Repository settings (license required)
 
 A settings dialog for a repository's GitHub Actions configuration:
@@ -103,6 +110,7 @@ A settings dialog for a repository's GitHub Actions configuration:
   be replaced but never read back. You choose the visibility of new organization secrets and variables.
 - **Environments** — create and delete environments; edit their variables; review their secrets and protection rules;
   manage which branches and tags may deploy.
+- **Deployments** — what is live in each environment right now, and each environment's deployment history.
 - **Actions caches** — browse by branch with sizes and total usage, and delete stale entries.
 - **Concurrency groups** — see which runs hold or wait for each group.
 - **Runners** — the organization's GitHub-hosted and self-hosted runners (organization-owned repositories).
@@ -216,6 +224,13 @@ Secrets, variables, environments and caches without opening the browser:
 </table>
 
 <img src="docs/RepoSettings-actions-cache.jpg" alt="GitHub Actions caches — browse by branch, see sizes and storage usage, and delete entries"/>
+
+### Actions dashboard
+
+The owner's most recently pushed repositories at a glance — default-branch CI, runs in progress and queued, and the
+organization's self-hosted runners:
+
+<img src="docs/org-dashboard.png" alt="Actions dashboard — each repository's default-branch CI, runs in progress and queued, and the last push"/>
 
 ### Workflow file checks
 

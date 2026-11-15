@@ -15,6 +15,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+### 🚀 Features
+
+- **Actions dashboard** (license required): a side-bar button shows the owner's 15 most recently pushed repositories
+  with their default branch's status and runs in progress or queued, plus totals and the organization's runners.
+- **Deployments** in the repository settings (license required): what is live in each environment, and its deployment
+  history with links to the runs.
+- Job logs: **Next / Previous Error** (<kbd>F2</kbd> / <kbd>Shift+F2</kbd>), coloured `##[error]` / `##[warning]`
+  markers, **Show Timestamps**, **Copy Log** and **Save Full Log to File…**.
+
+### 🐛 Bug Fixes
+
+- The repository-settings dialog loads its sections again; since 2026.1.17 they stayed empty while it was open.
+
 ## 2026.2.1
 
 ### 🚀 Features
@@ -28,12 +43,12 @@ All notable changes to this project will be documented in this file.
     - **Pin action to its commit SHA** (<kbd>Alt+Enter</kbd> on a `uses:` line), keeping the version in a comment.
       Pinned actions are still checked for newer versions.
     - A reference like `@v4.1.0` is outdated by minor and patch releases; `@v4` only by v5.
-    - **Update all outdated actions** in the file, or in the project with
-      **Tools | Update Outdated GitHub Actions in Project**.
+    - **Update all outdated actions** in the file, or in the project with **Tools | Update Outdated GitHub Actions in
+      Project**.
 - **Dispatch Workflow** dialog (license required): choose the branch or tag, starts with the last inputs sent, also
   shows for workflows without inputs, and checks required and number fields before sending.
-- New run actions: **Rerun with Debug Logging** (whole run or failed jobs), **Cancel All Runs on Branch**,
-  **Delete Workflow Run**, and **Disable / Enable Workflow** (also in the workflow file's toolbar).
+- New run actions: **Rerun with Debug Logging** (whole run or failed jobs), **Cancel All Runs on Branch**, **Delete
+  Workflow Run**, and **Disable / Enable Workflow** (also in the workflow file's toolbar).
 
 ### 🐛 Bug Fixes
 
