@@ -17,10 +17,27 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+## 2026.2.3 - 2026-12-17
+
+### 🚀 Features
+
+- **Actions dashboard**: choose the **branch** to look at for each repository, see its status with an icon, and
+  double-click a repository whose branch is failing to list the workflows that failed, next to its runs in progress and
+  queued. The dashboard now refreshes itself every 30 seconds while it is open.
+
+### 🐛 Bug Fixes
+
+- The Actions dashboard no longer counts runs that have already finished as in progress or queued: GitHub's own total
+  can be days behind its list of runs.
+- The Actions dashboard says it is fetching until the first answer is in, instead of "No repositories".
+
+## 2026.2.2 - 2026-11-16
+
 ### 🚀 Features
 
 - **Actions dashboard** (license required): a side-bar button shows the owner's 15 most recently pushed repositories
   with their default branch's status and runs in progress or queued, plus totals and the organization's runners.
+  Double-click a repository to list those runs.
 - **Deployments** in the repository settings (license required): what is live in each environment, and its deployment
   history with links to the runs.
 - Job logs: **Next / Previous Error** (<kbd>F2</kbd> / <kbd>Shift+F2</kbd>), coloured `##[error]` / `##[warning]`

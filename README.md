@@ -98,9 +98,9 @@ to receive a discount code.
 ### Across repositories (license required)
 
 - **Actions dashboard** for the organization (or user) that owns the repository: which of its recently pushed
-  repositories have a failing default branch, where runs are in progress or waiting for a runner, and whether the
-  self-hosted runners are online, busy or offline. Double-click a repository to list the runs it has in progress and
-  queued.
+  repositories have a failing default branch (or any other branch you choose), where runs are in progress or waiting for
+  a runner, and whether the self-hosted runners are online, busy or offline. Double-click a repository to list the runs
+  it has in progress and queued, and the workflows that failed on a failing branch. Refreshed every 30 seconds.
 
 ### Repository settings (license required)
 
@@ -117,18 +117,16 @@ A settings dialog for a repository's GitHub Actions configuration:
 - **Runners** — the organization's GitHub-hosted and self-hosted runners (organization-owned repositories).
 - **Collaborators** — view, add and remove.
 
-### Write better workflow files (free)
+### Write better workflow files
 
-- **Outdated actions** are highlighted, with a quick-fix that bumps `uses:` to the latest version — at the precision
-  you wrote it with: `@v4` follows the v4 line, `@v4.1.0` is updated for every patch release.
-- **Pin an action to its commit SHA** with <kbd>Alt+Enter</kbd>: `@v4` becomes `@<commit> # v4`, safe from a tag
-  being moved. Pinned actions are still checked, and updated to the new version's commit.
-- **Update them all**: every outdated action of a file, or of the whole project, in one undoable step.
-- **Unknown actions** are flagged before you push.
+- **With a license, outdated and unknown actions** are highlighted, with a quick-fix that bumps `uses:` to the latest
+  version — at the precision you wrote it with: `@v4` follows the v4 line, `@v4.1.0` is updated for every patch release.
+- **With a license, pin an action to its commit SHA** with <kbd>Alt+Enter</kbd>, or update every outdated action in a
+  file or the whole project in one undoable step.
 - **Undefined secrets and variables** are flagged too (with a license): `${{ secrets.DEPLOY_KEX }}` gets a warning
   when no secret of that name exists for the repository, its organization or its environments.
 - **Navigate** from a `uses:` line to the action's repository, or to the file of a local action or reusable workflow.
-- A **toolbar above every workflow file**: Show Runs and Open on GitHub — and Run Workflow, with a license.
+- A **toolbar above every workflow file**: Open on GitHub; Show Runs and Run Workflow require a license.
 
 <!-- Plugin description end -->
 
@@ -137,11 +135,13 @@ A settings dialog for a repository's GitHub Actions configuration:
 |                                                                              | Free | Licensed |
 |------------------------------------------------------------------------------|:----:|:--------:|
 | Runs, jobs tree and step-by-step logs, with auto-refresh                     |  ✅   |    ✅     |
-| Filters (branch, actor, event, status, workflow) and hover details           |  ✅   |    ✅     |
-| Runs for a commit, runs of a workflow file                                   |  ✅   |    ✅     |
+| Filter runs (branch, actor, event, status, workflow, search) and defaults    |      |    ✅     |
+| Hover details                                                                |  ✅   |    ✅     |
+| Runs filtered to a commit or a workflow file                                |      |    ✅     |
 | Notifications for your branch's runs                                         |  ✅   |    ✅     |
-| Workflow-file checks: outdated / unknown actions, quick-fix, navigation      |  ✅   |    ✅     |
-| Pin actions to a commit SHA, update all actions in a file or the project     |  ✅   |    ✅     |
+| Workflow-file checks: outdated / unknown actions, quick-fix                   |      |    ✅     |
+| Pin actions to a commit SHA, update all actions in a file or the project     |      |    ✅     |
+| Navigate from a `uses:` line to its action                                   |  ✅   |    ✅     |
 | GitHub Enterprise Server, HTTP proxy, custom token, account per repository   |  ✅   |    ✅     |
 | CI status of your branch in the status bar                                   |      |    ✅     |
 | Re-run (run / failed jobs / single job, with debug logging) and cancel       |      |    ✅     |
@@ -152,6 +152,7 @@ A settings dialog for a repository's GitHub Actions configuration:
 | Job annotations with jump-to-source                                          |      |    ✅     |
 | Download artifacts                                                           |      |    ✅     |
 | Pull-request integration, link to file lines on GitHub                       |      |    ✅     |
+| Organization Actions dashboard                                               |      |    ✅     |
 | Repository settings: secrets, variables, environments, caches, runners, …    |      |    ✅     |
 
 The license is a JetBrains Marketplace subscription with a **30-day free trial** — [get it here][marketplace].
@@ -168,14 +169,14 @@ The license is a JetBrains Marketplace subscription with a **30-day free trial**
 
 ### Where to find things
 
-| You want to…                              | Do this                                                                                   |
-|-------------------------------------------|-------------------------------------------------------------------------------------------|
-| See the runs of your branch               | Open the tool window — the *current branch* filter is the default                         |
-| See the runs of one workflow              | Open its file in `.github/workflows/`, or click **Show Runs** in the file's toolbar        |
-| See the runs of a commit or pull request  | Right-click it in the Git log or the pull-request list → **Show in GitHub Actions**       |
-| Re-run, cancel, delete, open in the browser | Right-click a run or a job                                                              |
-| Know when your push is done               | Nothing: a notification tells you, and with a license the status bar shows your branch's CI |
-| Pin or update the actions of a workflow   | <kbd>Alt+Enter</kbd> on a `uses:` line, or **Tools → Update Outdated GitHub Actions in Project** |
+| You want to…                                | Do this                                                                                    |
+|---------------------------------------------|--------------------------------------------------------------------------------------------|
+| See all workflow runs                       | Open the tool window; filtering to your branch requires a license                          |
+| See the runs of one workflow                | With a license, open its file in `.github/workflows/`, or click **Show Runs** in its toolbar |
+| See the runs of a commit or pull request    | With a license, right-click it in the Git log or pull-request list → **Show in GitHub Actions** |
+| Re-run, cancel, delete, open in the browser | Right-click a run or a job                                                                  |
+| Know when your push is done                 | Nothing: a notification tells you, and with a license the status bar shows your branch's CI |
+| Pin or update the actions of a workflow     | With a license, <kbd>Alt+Enter</kbd> on a `uses:` line or **Tools → Update Outdated GitHub Actions in Project** |
 | Run a workflow by hand                    | **Run Workflow** in the file's toolbar, the gutter icon on `workflow_dispatch`, or the workflows button in the tool window |
 | Approve a deployment                      | Right-click a *waiting* run → **Review Pending Deployments**                              |
 | Download an artifact                      | Select a run, then the artifacts button next to the jobs                                  |
@@ -227,12 +228,12 @@ Secrets, variables, environments and caches without opening the browser:
 
 ### Actions dashboard
 
-The owner's most recently pushed repositories at a glance — default-branch CI, runs in progress and queued, and the
+The owner's most recently pushed repositories at a glance — branch status, runs in progress and queued, and the
 organization's self-hosted runners:
 
 <img src="docs/org-dashboard.png" alt="Actions dashboard — each repository's default-branch CI, runs in progress and queued, and the last push"/>
 
-Double-click a repository to list its runs in progress and queued below:
+Double-click a repository to list its runs in progress and queued below, and what failed on a failing branch:
 
 <img src="docs/org-dashboard-details.png" alt="Actions dashboard with the runs in progress and queued of the double-clicked repository listed below the repositories"/>
 
