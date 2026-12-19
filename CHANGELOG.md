@@ -15,9 +15,14 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## 2026.2.4 - 2026-12-20
 
-## 2026.2.3 - 2026-12-17
+### 🐛 Bug Fixes
+
+- The CI status in the status bar no longer fails each time a project opens. The failure also stopped the IDE from
+  finishing opening the project window, so on macOS the trackpad's swipe back and forward stopped working (#318).
+
+## 2026.2.3 - 2026-12-14
 
 ### 🚀 Features
 
