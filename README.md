@@ -239,14 +239,10 @@ Double-click a repository to list its runs in progress and queued below, and wha
 
 ### Workflow file checks
 
-An outdated action is highlighted, and a quick-fix bumps it:
+An outdated action is highlighted, and <kbd>Alt+Enter</kbd> bumps it — a SHA-pinned action is re-pinned to the new
+version's commit — or pins it to its commit SHA:
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/outdated-action-version.jpg" alt="An outdated action version highlighted as a warning"/></td>
-    <td width="50%"><img src="docs/quickfix-action.jpg" alt="Quick-fix updating the action to the latest version"/></td>
-  </tr>
-</table>
+<img src="docs/action-version-fixes.gif" alt="Updating actions/checkout from v6 to v7, re-pinning a SHA-pinned action to its latest release, and pinning an action to its commit SHA from the Alt+Enter menu" width="820"/>
 
 ### Link to file lines on GitHub
 
