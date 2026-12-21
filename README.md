@@ -28,7 +28,8 @@
 
 ## Why you'll want it
 
-- **Stop tab-juggling.** The run your push just triggered is already in the IDE, filtered to the branch you're on.
+- **Stop tab-juggling.** The run your push just triggered is already in the IDE — and, with a license, filtered to the
+  branch you're on.
 - **Read logs like code.** One job, split step by step, foldable, searchable with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> —
   not one endless web page.
 - **Fix it where it broke.** Click a failed check's annotation to land on the file and line, fix, push, and watch the
@@ -36,8 +37,9 @@
 - **Works where the browser is a chore.** GitHub Enterprise Server behind a VPN, an HTTP proxy, a corporate
   certificate — the plugin uses the IDE's own network settings.
 
-Viewing runs, jobs and logs is **free, forever**. Acting on them (re-run, dispatch, approve, artifacts, repository
-settings) comes with a license: **[start a free 30-day trial][marketplace]**.
+Viewing runs, jobs and logs is **free, forever**. Filtering them (by branch and more) and acting on
+them (re-run, dispatch, approve, artifacts, repository settings) comes with a license:
+**[start a free 30-day trial][marketplace]**.
 
 <!-- Plugin description -->
 **The missing GitHub Actions UI for JetBrains IDEs.** GitHub ships an official Actions extension for VS Code — JetBrains
@@ -49,12 +51,13 @@ server lives behind a VPN, this is the fastest way to follow a run or approve a 
 
 **Why an IDE plugin instead of the browser or the `gh` CLI?**
 
-- No tab-juggling: the run triggered by your push is one tool window away, filtered to your current branch.
+- No tab-juggling: the run triggered by your push is one tool window away — and, with a license, filtered to your
+  current branch.
 - Logs are split per step and rendered in the IDE, instead of one giant scrolling page.
 - A failed run is fixable on the spot — jump to the workflow file or the annotated line, fix, push, watch the re-run.
 
-Viewing runs, jobs, and logs is **free, forever**. Advanced features (dispatch, re-run/cancel, deployment approval,
-artifacts, repository settings) come with a license —
+Viewing runs, jobs, and logs is **free, forever**. Advanced features (filtering by branch and more, dispatch,
+re-run/cancel, deployment approval, artifacts, repository settings) come with a license —
 [start a free 30-day trial on the JetBrains Marketplace](https://plugins.jetbrains.com/plugin/19347-github-actions-manager),
 or fill [this form](https://docs.google.com/forms/d/e/1FAIpQLSe7Nmpz8UcjQh493pwMnuKCdM17uOqIdCOhwEjWUc77wzwrHg/viewform?usp=header)
 to receive a discount code.
@@ -63,8 +66,8 @@ to receive a discount code.
 
 - **Live runs list** that refreshes on its own (every 30 seconds by default), with one tab per repository in
   multi-repository projects.
-- **Filters** by branch, actor, event, status and workflow — alone or combined — plus a *current branch* filter that
-  follows you when you switch branches.
+- **Filters** (license required) by branch, actor, event, status and workflow — alone or combined — plus a *current
+  branch* filter that follows you when you switch branches.
 - **Jobs as a tree**: matrix and reusable-workflow jobs are grouped under their parent, each group showing a combined
   status.
 - **Step-by-step logs** in a real editor console: fold steps, search with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd>, soft-wrap.
@@ -72,8 +75,8 @@ to receive a discount code.
   full log can be copied or saved to a file. A running job shows its steps as they progress.
 - **Details on hover**: what triggered a run, its attempt and duration; a job's runner, labels, branch, commit and
   timing.
-- **From wherever you are**: *Show in GitHub Actions* on a commit in the Git log, *Show Runs* in the toolbar above a
-  workflow file, and opening a workflow file filters the list to that workflow.
+- **From wherever you are** (license required): *Show in GitHub Actions* on a commit in the Git log, *Show Runs* in the
+  toolbar above a workflow file, and opening a workflow file filters the list to that workflow.
 - **Told when it matters**: a notification when a run of your branch fails — one click to the failed step of the
   failed job — and one when all the runs of a push have passed.
 
@@ -291,8 +294,9 @@ repository:
 
 ## FAQ
 
-**Is it really free?** Yes — watching runs, jobs and logs, the filters and the workflow-file checks need no license and
-have no time limit. The license covers the features that act on GitHub or go beyond viewing.
+**Is it really free?** Yes — watching runs, jobs and logs needs no license and has no time limit. The license covers
+filtering runs (by branch or anything else), the workflow-file checks, and the features that act on GitHub or go beyond
+viewing.
 
 **Nothing shows up in the tool window.** The project needs a git remote that points at GitHub, and a GitHub account (or
 token) the plugin can use. The tool window links to both settings pages when one is missing.
