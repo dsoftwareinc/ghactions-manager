@@ -198,6 +198,13 @@ Prefer a sidebar? Dock the tool window to the side and the three panels stack ve
 
 <img src="docs/screenshot-vertical.jpg" alt="Vertical tool window layout with runs, jobs, and step-by-step logs" width="400"/>
 
+### When your branch's CI fails
+
+The status bar shows the CI of the selected repository's branch. When it is red, one click opens the failed job at its
+failed step, with its annotations above the log:
+
+<img src="docs/failed-run.gif" alt="The status-bar CI widget turning red on a branch with a failed workflow, and a click on it opening the failed job at its failed step" width="820"/>
+
 ### Dispatch a workflow with inputs
 
 Declare the inputs under `workflow_dispatch` as usual:
@@ -208,6 +215,10 @@ The dialog gives each input the right control — a checkbox for a boolean, a dr
 runs the workflow on the branch or tag you choose, and starts from the values you sent last time:
 
 <img src="docs/dispatch-workflow.png" alt="The Dispatch Workflow dialog — the branch or tag to run on, a control for each input, and the option to remember the values" width="545"/>
+
+From the gutter icon on `workflow_dispatch` to the new run in the list:
+
+<img src="docs/dispatch-workflow.gif" alt="Clicking the gutter icon on workflow_dispatch, dispatching the workflow on main, and the new run appearing at the top of the runs list" width="820"/>
 
 ### Approve deployments
 
