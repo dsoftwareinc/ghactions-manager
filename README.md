@@ -292,6 +292,17 @@ token) the plugin can use. The tool window links to both settings pages when one
 **I'm hitting the API rate limit.** Raise the refresh interval in the plugin settings. Only the selected repository
 tab is refreshed, and only runs and jobs that can still change.
 
+## Actions Manager, in your terminal and in your IDE
+
+The plugin has a free, open-source companion for the terminal:
+[gh actions-manager](https://github.com/dsoftwareinc/gh-actions-manager), a GitHub CLI extension. A failed run opens on
+its error, logs are split by step, and it approves deployments, downloads artifacts and updates outdated actions across
+repositories, for when you're on a server, in an SSH session or away from the IDE.
+
+```shell
+gh extension install dsoftwareinc/gh-actions-manager
+```
+
 ## Support
 
 - 🐛 Found a bug or have an idea? [Open an issue][issues].
