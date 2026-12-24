@@ -21,120 +21,99 @@ All notable changes to this project will be documented in this file.
 
 ### 🚀 Features
 
-- Workflows that declare `workflow_dispatch` without inputs, as `on: workflow_dispatch` or
-  `on: [push, workflow_dispatch]`, can be dispatched too, and get the gutter icon.
-- **Cancel** is also offered for a run that is still waiting to start (waiting, pending or requested).
-- Repository settings: saving or deleting a variable or secret no longer freezes the dialog while GitHub answers, and a
-  list that could not be loaded says why instead of looking empty.
+- Workflows with a bare `on: workflow_dispatch` or `on: [push, workflow_dispatch]` can be dispatched.
+- **Cancel** is also offered for runs that are still waiting to start.
+- Repository settings: saving or deleting a variable or secret no longer freezes the dialog, and lists that fail to load
+  say why.
 
 ### 🐛 Bug Fixes
 
-- A "forbidden" answer from GitHub is no longer taken for a rate limit, which stopped all refreshing for up to an hour.
-- The jobs panel no longer stays empty after a single failed refresh.
-- The log of a job that finished while it was selected contains all of its steps, and the steps of a running job keep
-  up with it.
-- What a step logs in its last second is shown under that step, no longer under the next one.
-- The annotations above a log follow a change of the IDE's theme.
-- With GitHub accounts on several servers, the plugin's settings page shows the account each repository uses; it showed
-  the first one for all of them, and saved it. A login that exists on two servers stands for the one on the
-  repository's server.
-- Repository settings: an environment's deployments are listed newest first, and the caches table gives the key the
-  widest column.
-- A run that is run again is refreshed until its end, not only the first time.
-- An empty log is asked for again for every job, not only for the first one of the tab.
-- Runs with more than 100 jobs show all of them; artifacts, annotations, environments, variables and secrets are no
-  longer cut off after the first 10 or 30.
-- With several repositories in a project, switching the branch of one no longer changes the current-branch filter of the
-  others.
-- The project's own actions and reusable workflows are no longer reported as unknown after two hours, and actions from
-  github.com are found when a GitHub Enterprise account comes first. Checking them never opens a login dialog.
-- A group of jobs is shown as running until all of its jobs are done, and timed-out jobs look like failures.
-- Environments with a `/`, a space or another special character in their name can be opened, edited and deleted. Links
-  to
-  code on GitHub work for such branch and file names too.
-- The values of variables and secrets are no longer written to the IDE's debug log.
-- Consoles and job lists of runs looked at earlier no longer stay in memory until the tab is closed.
+- Valid actions are no longer reported as unknown: the project's own after two hours, those checked before there was a
+  GitHub account, and those on either server when you use both github.com and GitHub Enterprise.
+- Checking action versions never opens a login dialog.
+- A "forbidden" answer from GitHub no longer stops refreshing for up to an hour.
+- The jobs panel no longer stays empty after a failed refresh, and re-run runs are refreshed until they finish.
+- Job logs show all steps of a job that finishes while selected, and put a step's last lines under the right step.
+- An empty job log is loaded again for every job, not only the first.
+- Lists are no longer cut off: jobs after 100, and artifacts, annotations, environments, variables and secrets after 10
+  or 30.
+- The settings page shows and saves the right account for each repository when you use several GitHub servers.
+- Switching a repository's branch no longer changes the current-branch filter of the project's other repositories.
+- Job groups show as running until all their jobs are done, and timed-out jobs look like failures.
+- Environments with special characters in their name can be opened, edited and deleted, and links to code work for such
+  branches and files.
+- Repository settings: deployments are listed newest first, and the caches table gives the key the most room.
+- Annotations above a log follow a change of the IDE's theme.
+- Variable and secret values are no longer written to the IDE's debug log.
+- Consoles and job lists of earlier runs no longer stay in memory.
 
 ## 2026.2.4 - 2026-12-20
 
 ### 🐛 Bug Fixes
 
-- The CI status in the status bar no longer fails each time a project opens. The failure also stopped the IDE from
-  finishing opening the project window, so on macOS the trackpad's swipe back and forward stopped working (#318), and
-  the window title no longer showed the project's name (#319).
+- The CI status in the status bar no longer fails when a project opens, which also broke the macOS trackpad swipe (#318)
+  and the project name in the window title (#319).
 
 ## 2026.2.3 - 2026-12-14
 
 ### 🚀 Features
 
-- **Actions dashboard**: choose the **branch** to look at for each repository, see its status with an icon, and
-  double-click a repository whose branch is failing to list the workflows that failed, next to its runs in progress and
-  queued. The dashboard now refreshes itself every 30 seconds while it is open.
+- **Actions dashboard**: choose a **branch** per repository, see its status icon, and double-click a repository to list
+  its failed workflows too. It refreshes every 30 seconds while open.
 
 ### 🐛 Bug Fixes
 
-- The Actions dashboard no longer counts runs that have already finished as in progress or queued: GitHub's own total
-  can be days behind its list of runs.
-- The Actions dashboard says it is fetching until the first answer is in, instead of "No repositories".
+- The dashboard no longer counts finished runs as in progress or queued.
+- The dashboard says it is loading instead of "No repositories".
 
 ## 2026.2.2 - 2026-11-16
 
 ### 🚀 Features
 
-- **Actions dashboard** (license required): a side-bar button shows the owner's 15 most recently pushed repositories
-  with their default branch's status and runs in progress or queued, plus totals and the organization's runners.
-  Double-click a repository to list those runs.
-- **Deployments** in the repository settings (license required): what is live in each environment, and its deployment
-  history with links to the runs.
-- Job logs: **Next / Previous Error** (<kbd>F2</kbd> / <kbd>Shift+F2</kbd>), coloured `##[error]` / `##[warning]`
-  markers, **Show Timestamps**, **Copy Log** and **Save Full Log to File…**.
+- **Actions dashboard** (license required): branch status, running and queued runs, and runners for the owner's 15 most
+  recently pushed repositories.
+- **Deployments** in the repository settings (license required): what is live in each environment, and its history.
+- Job logs: **Next / Previous Error** (<kbd>F2</kbd> / <kbd>Shift+F2</kbd>), coloured error and warning markers,
+  **Show Timestamps**, **Copy Log** and **Save Full Log to File…**.
 
 ### 🐛 Bug Fixes
 
-- The repository-settings dialog loads its sections again; since 2026.1.17 they stayed empty while it was open.
+- The repository-settings dialog loads its sections again (broken since 2026.1.17).
 
 ## 2026.2.1
 
 ### 🚀 Features
 
-- **Run notifications** for the checked-out branch: a balloon when a run fails, with **Show Failed Step**, and one
-  when all of a push's runs pass. Configurable under **Settings | Tools | GitHub Actions Manager**.
-- **CI status in the status bar** for the checked-out branch's newest commit; a click opens the failed job (license
-  required).
-- **Undefined secrets and variables** (`secrets.X`, `vars.X`) are flagged in workflow files (license required).
-- Action versions in workflow files:
-    - **Pin action to its commit SHA** (<kbd>Alt+Enter</kbd> on a `uses:` line), keeping the version in a comment.
-      Pinned actions are still checked for newer versions.
-    - A reference like `@v4.1.0` is outdated by minor and patch releases; `@v4` only by v5.
-    - **Update all outdated actions** in the file, or in the project with **Tools | Update Outdated GitHub Actions in
-      Project**.
-- **Dispatch Workflow** dialog (license required): choose the branch or tag, starts with the last inputs sent, also
-  shows for workflows without inputs, and checks required and number fields before sending.
-- New run actions: **Rerun with Debug Logging** (whole run or failed jobs), **Cancel All Runs on Branch**, **Delete
-  Workflow Run**, and **Disable / Enable Workflow** (also in the workflow file's toolbar).
+- **Run notifications** when a run of the checked-out branch fails or all runs of a push pass. Configurable in the
+  settings.
+- **CI status in the status bar** for the checked-out branch; click to open the failed job (license required).
+- **Undefined secrets and variables** are flagged in workflow files (license required).
+- **Pin an action to its commit SHA** with <kbd>Alt+Enter</kbd>, and **update all outdated actions** in a file or the
+  project.
+- A reference like `@v4.1.0` is outdated by minor and patch releases; `@v4` only by v5.
+- **Dispatch Workflow** dialog (license required): choose a branch or tag, start from the last inputs, and have fields
+  checked before sending.
+- New run actions: **Rerun with Debug Logging**, **Cancel All Runs on Branch**, **Delete Workflow Run** and
+  **Disable / Enable Workflow**.
 
 ### 🐛 Bug Fixes
 
-- Jobs, logs and annotations no longer show an earlier selection's data when you move quickly through runs or jobs.
-- The runs list no longer shows duplicate or stale-filter runs after overlapping refreshes.
-- Automatic refresh and the action-version lookup no longer stop for good after an unexpected failure.
-- **Review Pending Deployments**: <kbd>Esc</kbd> or the close button no longer rejects deployments; **Reject** is its
-  own button, and the dialog no longer freezes the IDE.
-- `uses: docker://image` steps are no longer flagged as unknown actions.
-- A malformed `workflow_dispatch` `options:` no longer reports an error; single-quoted options lose their quotes.
+- Jobs, logs, annotations and artifacts no longer show an earlier selection's data.
+- The runs list no longer shows duplicate or stale runs, and shows progress and which request failed.
+- Automatic refresh and action-version checks no longer stop for good after an unexpected failure.
+- **Review Pending Deployments**: <kbd>Esc</kbd> or closing no longer rejects; **Reject** is its own button, and the
+  dialog no longer freezes the IDE.
+- `docker://` images are no longer flagged as unknown actions, and quoted `uses:` references navigate to the action.
+- Dispatch inputs: malformed `options:` no longer report an error, quoted options lose their quotes, and `number`
+  accepts decimals.
 - **Sync Workflows Panels on File Change** no longer switches itself off at startup.
-- No more repeated error balloons for repositories without push access or without workflows.
-- A failed dispatch is reported once, with GitHub's message; `number` inputs accept decimals.
-- The artifacts menu no longer offers a previously selected run's artifacts.
-- `GET` and `DELETE` requests are sent without a body, which some GitHub Enterprise Server proxies rejected.
-- Oversized step logs are no longer held in memory whole while downloading.
-- The runs list shows progress during long loads, and a load error names the request that failed.
-- Quoted `uses:` references navigate to the action.
+- No more repeated error balloons for repositories without push access or workflows, or for a failed dispatch.
+- `GET` and `DELETE` requests have no body, which some GitHub Enterprise Server proxies rejected.
+- Oversized step logs no longer fill up memory while downloading.
 
 ### 🧰 Maintenance
 
-- All tool-window updates run on the UI thread.
-- Tool-window tabs no longer pile up selection listeners when repositories, accounts or settings change.
+- Tool-window updates run on the UI thread, and its tabs no longer pile up selection listeners.
 
 ## 2026.2.0
 
@@ -142,232 +121,154 @@ All notable changes to this project will be documented in this file.
 
 ### 🧰 Maintenance
 
-- GitHub account tokens are read without the GitHub plugin's internal API, which 2026.3 closed off. Nothing changes
-  for you: the token stored for the account is used, and the GitHub login dialog appears only when there is none.
-- The plugin declares its dependency on Version Control, which 2026.3 moved out of the platform into a plugin of its
-  own. **Show Workflow Runs for Commit** and the workflow-file scan at project startup use it.
-- The plugin declares the Git plugin it uses directly instead of relying on the GitHub plugin to bring it in.
-- Removed the workarounds that kept the plugin loading on 2026.2.
-- Tests no longer stub the GitHub plugin's token lookup, which they never reached; the new lookup has its own tests.
+- Read GitHub account tokens without the GitHub plugin's internal API, which 2026.3 closed off.
+- Declare the dependencies on the Version Control and Git plugins.
+- Remove the workarounds for 2026.2.
 
 ## 2026.1.18
 
 ### 🐛 Bug Fixes
 
-- No more "Access is allowed from Event Dispatch Thread (EDT) only" error when the GitHub accounts are loaded or
-  change while the tool window is open: the tabs are rebuilt on the EDT, and resolving action versions no longer
-  announces a settings change #315
+- No more "Access is allowed from Event Dispatch Thread (EDT) only" error when GitHub accounts load or change while the
+  tool window is open #315
 
 ## 2026.1.17
 
 ### 🐛 Bug Fixes
 
-- Opening a project no longer reports a "refresh race or VFS inconsistency" error: workflow and action files are read
-  from each repository's `.github` directory instead of looking up every YAML file the IDE knows of #314
-- Tool window and repository-settings UI updates run on `Dispatchers.EDT` instead of `invokeLater` inside coroutines.
-- Closing the tool window stays binary compatible across IDE coroutine runtime versions.
-- Cancellation in the repository-settings collaborators and environments panels is no longer reported as an error.
-- No stack trace is logged when the IDE cancels a repository load.
+- No more "refresh race or VFS inconsistency" error when opening a project #314
+- Cancelled loads are no longer reported as errors or logged with a stack trace.
+- Closing the tool window works across IDE coroutine runtime versions.
 
 ### 🧰 Maintenance
 
-- Replaced the deprecated IntelliJ Platform Gradle plugin `create()` with `intellijIdea()`.
-- Minor code cleanups.
+- Use `Dispatchers.EDT` for UI updates, replace the deprecated `create()` of the Gradle plugin, and minor cleanups.
 
 ## 2026.1.16
 
 ### 🐛 Bug Fixes
 
-- Jobs tree: the title of a group row (a matrix or reusable-workflow parent) is no longer pushed down and cut off,
-  and rows are now really sized to their content instead of the theme's fixed row height #313
-- Jobs lists are released when their repository tab or the project is closed. Every jobs list that had been shown
-  used to stay subscribed to the **Sort by Status** toggle, and so in memory, until the IDE restarted.
+- Jobs tree: group titles are no longer cut off, and rows are sized to their content #313
+- Jobs lists no longer stay in memory after their tab or project is closed.
 
 ### 🧰 Maintenance
 
-- Internal restructuring, with no change in behavior. The plugin's packages now form a strict layering that a
-  build-time test enforces, and several large classes were split by responsibility: plugin settings, workflow-file
-  analysis, action-version resolution, background polling, job-log parsing, repository-tab lookup, pagination and the
-  repository-settings panels. Action IDs and stored settings are unchanged, so keymaps, toolbar customizations and
-  existing plugin settings carry over.
+- Internal restructuring with no change in behavior: keymaps, toolbars and settings carry over.
 
 ## 2026.1.15
 
 ### 🐛 Bug Fixes
 
-- The workflow runs list keeps refreshing after a temporary failure, such as a timeout, a dropped connection, or a
-  GitHub server error (5xx). A single failed refresh used to stop the automatic updates until the list was reloaded
-  by hand.
+- The runs list keeps refreshing after a temporary failure, such as a timeout or a GitHub server error.
 
 ## 2026.1.14
 
 ### 🚀 Features
 
-- Workflow files (`.github/workflows/`) get a toolbar above the editor: **Run Workflow** dispatches it on the
-  current branch (enabled when it has a `workflow_dispatch` trigger), **Show Runs** opens the tool window filtered to
-  its runs, and **Open on GitHub** opens its Actions page. It can be turned off in the plugin settings.
+- Toolbar above workflow files: **Run Workflow**, **Show Runs** and **Open on GitHub**. Can be turned off in the
+  settings.
 
 ### 🐛 Bug Fixes
 
-- Removing the `workflow_dispatch` trigger from a workflow file now removes its dispatch action; it used to stay
-  until the IDE restarted.
-- Preparing a workflow dispatch (loading the repository's environments) no longer blocks the UI.
-- A job log or artifact transfer that stops receiving data now fails with a timeout error instead of hanging, and a
-  job log that fails part way through shows the log panel's error instead of a truncated log.
-- Resolving the latest versions of actions for a workflow file no longer pauses the refresh of workflow runs when
-  GitHub's GraphQL rate limit is reached; GitHub meters GraphQL separately from the rest of the API.
+- Removing `workflow_dispatch` from a workflow file removes its dispatch action without an IDE restart.
+- Preparing a workflow dispatch no longer blocks the UI.
+- Stalled job logs and artifact downloads time out instead of hanging, and incomplete logs show an error.
+- GitHub's GraphQL rate limit no longer pauses the refresh of workflow runs.
 
 ### 🧰 Maintenance
 
-- All GitHub requests (job logs, artifact downloads, action-version lookups and avatars included) now go through the
-  plugin's own HTTP client, with its timeouts and IDE proxy handling. The plugin no longer depends on the GitHub
-  plugin's internal request executor, whose change in 2026.3 caused
-  [#310](https://github.com/dsoftwareinc/ghactions-manager/issues/310). The access token is never sent to the storage
-  host that logs and artifacts are served from, or to github.com's public avatar host.
+- All GitHub requests use the plugin's own HTTP client, with timeouts and the IDE's proxy settings
+  ([#310](https://github.com/dsoftwareinc/ghactions-manager/issues/310)). The access token is never sent to storage or
+  public avatar hosts.
 
 ### Improvements
 
-- Downloading an artifact no longer freezes the IDE: it runs in the background with a progress bar and can be
-  cancelled. A failed or cancelled download leaves no partial file, and a failure is reported as a notification
-  instead of an IDE internal error.
+- Artifacts download in the background, with a progress bar, and can be cancelled.
 
 ## 2026.1.13
 
 ### 🚀 Features
 
-- Pull requests: a "Show in GitHub Actions" action in the GitHub pull-request list and details context menus opens the
-  pull request's repository tab and selects the workflow run of its head commit.
-- feat: add action to show workflow runs for a commit in GitHub Actions
+- Pull requests: **Show in GitHub Actions** opens the workflow run of the head commit.
+- Show the workflow runs of a commit.
 
 ### 🐛 Bug Fixes
 
-- Workflow runs, jobs and other API data now load behind an HTTP proxy. The plugin's API client uses the IDE's proxy
-  settings, including proxy authentication and the server certificates trusted in the IDE (needed behind
-  TLS-inspecting proxies). A response from a proxy instead of GitHub (an empty or HTML page) now shows an error naming
-  the HTTP status instead of a bare `java.lang.NullPointerException`
+- Data loads behind an HTTP proxy, using the IDE's proxy settings and trusted certificates
   ([#309](https://github.com/dsoftwareinc/ghactions-manager/issues/309)).
-- IntelliJ 2026.3 (263) compatibility: resolving the latest versions of actions in a workflow file and downloading
-  artifacts no longer fail with `java.lang.NoSuchMethodError`
-  ([#310](https://github.com/dsoftwareinc/ghactions-manager/issues/310)), and the plugin parses GitHub API responses
-  with its own bundled Jackson 3, since 2026.3 changed the Jackson versions the platform provides.
+- IntelliJ 2026.3: action versions and artifact downloads no longer fail with `NoSuchMethodError`
+  ([#310](https://github.com/dsoftwareinc/ghactions-manager/issues/310)).
 
 ## 2026.1.12
 
 ### 🐛 Bug Fixes
 
-- Times in the runs list, jobs tree and repository-settings tables no longer crash the renderer when the IDE can't build
-  a date format from the OS settings (macOS locales yielding the CLDR-only `B` day-period made
-  `SimpleDateFormat` throw `Illegal pattern character 'B'`, on every repaint). The plugin now falls back to a JDK date
-  format for the rest of the session ([#307](https://github.com/dsoftwareinc/ghactions-manager/issues/307)).
+- Times no longer crash the runs list, jobs tree and repository settings with some macOS locales
+  ([#307](https://github.com/dsoftwareinc/ghactions-manager/issues/307)).
 
 ### Improvements
 
-- Resiliency and rate-limit handling:
-    - GitHub API rate limits (HTTP 429 and 403 quota exhaustion) are now detected via `x-ratelimit-reset` and
-      `retry-after` headers; periodic background polling automatically pauses during cooldowns and resumes once the
-      quota resets.
-    - Rate-limited requests are no longer treated as permanent authorization failures and remain retryable once cooldown
-      expires.
-    - The workflow runs list now preserves previously loaded items during transient network drops, timeouts, or rate
-      limits, presenting an offline/cached state indicator rather than clearing the view.
-- Concurrency and resource management modernization:
-    - Data provider change listeners in `ViewModel` are now cleanly disposed and detached on selection switch,
-      preventing memory leaks and obsolete background event processing.
-    - Side-load caches in `WorkflowRunListLoader` (`collaborators`, `branches`, `workflowTypes`) now use thread-safe
-      `CopyOnWriteArrayList`, eliminating synchronization locking bottlenecks during filter rendering.
-    - Standardized concurrent tracking collections in `GitHubActionDataService` using `ConcurrentHashMap.newKeySet()`
-      for reliable bulk item removals during action resolution sweeps.
+- Refreshing pauses when GitHub's rate limit is reached, and resumes once it resets.
+- The runs list keeps its runs during connection problems and rate limits.
+- Fixed a memory leak when switching between runs, and concurrency cleanups.
 
 ## 2026.1.11
 
 ### 🚀 Features
 
-- Opening a workflow file in the editor now opens the GitHub Actions tool window with the runs list filtered to that
-  workflow. Switching between already-open editor tabs updates the filter when the tool window is visible. The behavior
-  can be turned off in the plugin settings ("Show runs of a workflow file when it is opened?"); it is on by default.
+- Opening a workflow file shows its runs in the tool window. Can be turned off in the settings.
 
 ### 🐛 Bug Fixes
 
-- Fixed action navigation from `uses:` in workflow files doing nothing on IntelliJ IDEA Ultimate 2026.2. The platform
-  now bundles its own GitHub Actions support that contributes a competing reference on `uses:` values, which suppressed
-  the plugin's own reference resolution entirely. The plugin's reference provider is now registered at a higher
-  priority.
-- Actions that failed to resolve while you were offline or rate-limited are now retried, instead of staying marked as
-  unknown until the IDE is restarted. Once resolution succeeds, the incorrect "unknown action" markings are replaced
-  without having to edit the file.
-- A `uses:` reference is now resolved by a single request even when the editor and the background refresh ask for it at
-  the same moment, so a valid action is no longer reported as unknown just because two lookups overlapped.
-- Editing a workflow file no longer leaves an action marked as unknown. A version check that was interrupted by the edit
-  used to be recorded as if the action had failed to resolve, which then suppressed further attempts.
-- A request to a GitHub or GitHub Enterprise Server host that accepts the connection but never answers now fails with an
-  error in the panel, instead of leaving it on "Loading…" forever with no way to retry. The resource is requested again
-  on the next refresh once the host responds. The time allowed to establish a connection is the IDE's own GitHub
-  connection timeout (Settings | Version Control | GitHub, 5 seconds by default); the whole request is allowed 20
-  seconds. Job logs and artifact downloads are unaffected and keep their larger budget.
+- Navigation from `uses:` works again on IntelliJ IDEA Ultimate 2026.2.
+- Valid actions no longer stay marked as unknown after being offline or rate-limited, editing the file, or two lookups
+  at once.
+- Requests to a host that never answers fail after 20 seconds instead of loading forever.
 
 ### Improvements
 
-- Annotations in workflow files settle faster while you type. A check made obsolete by an edit is now abandoned instead
-  of running to completion, so it stops requesting versions for references whose results can no longer be shown and no
-  longer holds up the check of what you have just typed.
+- Annotations in workflow files settle faster while you type.
 
 ### 🧰 Maintenance
 
-- The plugin now targets the 2026.2 (262) platform and is compiled to a Java 25 bytecode target to match its JBR 25
-  baseline. IDEs on older platforms continue to receive the 2026.1.x releases.
-- Updated Kotlin to 2.4.10, the IntelliJ Platform Gradle plugin to 2.18.1, and JUnit to 6.1.2.
+- Target the 2026.2 (262) platform and Java 25. Older IDEs keep getting the 2026.1.x releases.
+- Update Kotlin to 2.4.10, the IntelliJ Platform Gradle plugin to 2.18.1, and JUnit to 6.1.2.
 
 ## 2026.1.10
 
 ### 🐛 Bug Fixes
 
-- Fixed the plugin failing to load with `UnsupportedClassVersionError` (class file version 69.0) on IDEs running JBR 21,
-  such as Android Studio 2026.1.1. The plugin is now compiled to a Java 21 bytecode target to match the platform
-  baseline. ([#305](https://github.com/dsoftwareinc/ghactions-manager/issues/305))
+- The plugin loads again on IDEs running JBR 21, such as Android Studio 2026.1.1
+  ([#305](https://github.com/dsoftwareinc/ghactions-manager/issues/305)).
 
 ## 2026.1.9
 
 ### 🚀 Features
 
-- New "Concurrency Groups" section in the repository-settings dialog: lists the repository's workflow concurrency
-  groups, and selecting a group shows the workflow runs and jobs currently holding or waiting for that group's lock.
-- Repository settings: when the caches or concurrency-groups list fails to load (e.g. HTTP 402
-  "payment method required"), GitHub's error message is shown with a Retry link instead of an empty table.
-- New "Runners" section in the repository-settings dialog for organization-owned repos: lists the organization's
-  GitHub-hosted runners (platform, image, machine size, status) and self-hosted runners (OS, online/busy status, labels,
-  agent version).
+- Repository settings: **Concurrency Groups** section, with the runs and jobs holding or waiting for each group.
+- Repository settings: **Runners** section, with the organization's GitHub-hosted and self-hosted runners.
+- Repository settings: caches and concurrency groups that fail to load show GitHub's error and a Retry link.
 
 ### 🐛 Bug Fixes
 
-- The annotations-panel toggle is now remembered per project across IDE restarts.
-- The license invitation in the annotations banner is shown at most once per IDE session instead of on every job
-  selection.
-- The workflow-run tooltip now shows a live duration for in-progress runs instead of a value frozen at the last refresh.
-- No more error balloon on every repository-settings open when the cache usage or storage-limit endpoints fail (e.g.
-  HTTP 402); the caches header simply omits the usage line.
-- Fixed an `IncorrectOperationException` ("parent ... has already been disposed") when a deferred tool-window content
-  refresh ran after the tool window was disposed, e.g. while closing the project.
-  ([#302](https://github.com/dsoftwareinc/ghactions-manager/issues/302))
-- Repository tabs are now sorted alphabetically by display name, so the tab strip and the "Show Hidden Tabs" list are
-  navigable in multi-repo projects. ([#304](https://github.com/dsoftwareinc/ghactions-manager/issues/304))
-- The unlicensed annotations banner no longer shows a literal `<hyperlink>` tag; only the word "license" is rendered as
-  the link. ([#303](https://github.com/dsoftwareinc/ghactions-manager/issues/303))
-- The "please upvote this issue" link shown while a job is in progress now actually opens the GitHub discussion in the
-  browser. ([#303](https://github.com/dsoftwareinc/ghactions-manager/issues/303))
-- In-progress step names are shown in readable amber instead of pure yellow, which was illegible on light themes.
-  ([#303](https://github.com/dsoftwareinc/ghactions-manager/issues/303))
-- The "Open in browser" actions use the generic web icon instead of the Chrome logo.
-  ([#303](https://github.com/dsoftwareinc/ghactions-manager/issues/303))
+- The annotations-panel toggle is remembered per project.
+- The license invitation is shown at most once per IDE session.
+- The run tooltip shows a live duration for in-progress runs.
+- No more error balloon in the repository settings when the cache usage is unavailable.
+- No more "already disposed" error when closing a project
+  ([#302](https://github.com/dsoftwareinc/ghactions-manager/issues/302)).
+- Repository tabs are sorted alphabetically ([#304](https://github.com/dsoftwareinc/ghactions-manager/issues/304)).
+- Fixed the links in the license banner and in the "please upvote this issue" message, the colour of in-progress steps
+  on light themes, and the icon of **Open in browser**
+  ([#303](https://github.com/dsoftwareinc/ghactions-manager/issues/303)).
 
 ### 🧰 Maintenance
 
-- Subscribe `FileOpenedListener` to the `FileEditorManagerListener.FILE_EDITOR_MANAGER` message-bus topic at project
-  startup instead of the declarative `<projectListeners>` registration deprecated in newer platform builds.
+- Replace the deprecated `<projectListeners>` registration.
 
 ### Improvements
 
-- Faster runs-list rendering: the hover tooltip is built only on hover instead of on every repaint (in-progress rows
-  repaint continuously while their status icon animates).
+- Faster runs-list rendering.
 
 ## 2026.1.8
 
