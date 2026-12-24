@@ -190,16 +190,14 @@ The license is a JetBrains Marketplace subscription with a **30-day free trial**
 
 ### Runs, jobs and step-by-step logs
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/screenshot-new-ui-light.png" alt="Runs, jobs, and logs — light theme"/></td>
-    <td width="50%"><img src="docs/screenshot-new-ui-dark.png" alt="Runs, jobs, and logs — dark theme"/></td>
-  </tr>
-</table>
+Select a run to see its jobs, a job to see its log, and click a step to unfold it — in a dark theme or a light one:
 
-Prefer a sidebar? Dock the tool window to the side and the three panels stack vertically:
+<img src="docs/runs-jobs-logs.gif" alt="Selecting a workflow run, one of its jobs and a step of the log, then switching the IDE from the dark to the light theme" width="820"/>
 
-<img src="docs/screenshot-vertical.jpg" alt="Vertical tool window layout with runs, jobs, and step-by-step logs" width="400"/>
+Prefer a sidebar? Dock the tool window to the side, and turn on **Show runs above jobs?** in
+<kbd>Settings</kbd> → <kbd>Tools</kbd> → <kbd>GitHub Actions Manager</kbd> to stack the three panels:
+
+<img src="docs/vertical-layout.gif" alt="The tool window docked to the side, with the runs above the jobs and the jobs above the log" width="400"/>
 
 ### When your branch's CI fails
 
@@ -210,14 +208,11 @@ failed step, with its annotations above the log:
 
 ### Dispatch a workflow with inputs
 
-Declare the inputs under `workflow_dispatch` as usual:
+Declare the inputs under `workflow_dispatch` as usual. The dialog gives each input the right control — a checkbox for a
+boolean, a dropdown for a choice or an environment — runs the workflow on the branch or tag you choose, and starts from
+the values you sent last time:
 
-<img src="docs/workflow-with-inputs.png" alt="A workflow file declaring workflow_dispatch inputs"/>
-
-The dialog gives each input the right control — a checkbox for a boolean, a dropdown for a choice or an environment —
-runs the workflow on the branch or tag you choose, and starts from the values you sent last time:
-
-<img src="docs/dispatch-workflow.png" alt="The Dispatch Workflow dialog — the branch or tag to run on, a control for each input, and the option to remember the values" width="545"/>
+<img src="docs/dispatch-inputs.gif" alt="Clicking the gutter icon on workflow_dispatch and filling in the Dispatch Workflow dialog: a server image from a dropdown, and a checkbox for coverage" width="820"/>
 
 From the gutter icon on `workflow_dispatch` to the new run in the list:
 
@@ -229,27 +224,17 @@ From the gutter icon on `workflow_dispatch` to the new run in the list:
 
 ### Repository settings
 
-Secrets, variables, environments and caches without opening the browser:
+Secrets, variables, environments, deployments and caches without opening the browser:
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/RepoSettings-repo-secrets.png" alt="Repository secrets — add, replace, or delete; values are write-only"/></td>
-    <td width="50%"><img src="docs/RepoSettings-env-settings.png" alt="Environment settings — variables, protection rules, and deployment branch policies"/></td>
-  </tr>
-</table>
-
-<img src="docs/RepoSettings-actions-cache.png" alt="GitHub Actions caches — browse by branch, see sizes and storage usage, and delete entries"/>
+<img src="docs/repository-settings.gif" alt="The repository settings dialog: the caches with their sizes, an environment with its protection rules and deployment branches, what is deployed to each environment, and the repository's secrets" width="820"/>
 
 ### Actions dashboard
 
 The owner's most recently pushed repositories at a glance — branch status, runs in progress and queued, and the
-organization's self-hosted runners:
+organization's self-hosted runners. Double-click a repository to list its runs in progress and queued below, and what
+failed on a failing branch; pick another branch to see its status instead:
 
-<img src="docs/org-dashboard.png" alt="Actions dashboard — each repository's default-branch CI, runs in progress and queued, and the last push"/>
-
-Double-click a repository to list its runs in progress and queued below, and what failed on a failing branch:
-
-<img src="docs/org-dashboard-details.png" alt="Actions dashboard with the runs in progress and queued of the double-clicked repository listed below the repositories"/>
+<img src="docs/dashboard.gif" alt="Opening the Actions dashboard of an organization, double-clicking a repository to list its queued run, and choosing a branch of another one" width="820"/>
 
 ### Workflow file checks
 
@@ -260,14 +245,14 @@ version's commit — or pins it to its commit SHA:
 
 ### Link to file lines on GitHub
 
-<img src="docs/ghactions-mgr-link-to-gh.gif" alt="Generating a GitHub link to the selected file lines"/>
+<img src="docs/link-to-lines.gif" alt="Selecting lines in the editor, choosing Create Link to GitHub Code from the gutter's menu, and the link to those lines on the branch" width="820"/>
 
 ### Make it yours
 
 Use a custom token, choose the layout and the refresh interval, and pick the GitHub account (or hide the tab) for each
 repository:
 
-<img src="docs/plugin-settings.png" alt="Plugin settings — custom API token, layout options, and per-repository GitHub account assignment"/>
+<img src="docs/plugin-settings.gif" alt="The plugin's settings: notifications, the default filter, the layout, and the GitHub account and tab of each repository" width="820"/>
 
 ## Built for GitHub Enterprise and corporate networks
 

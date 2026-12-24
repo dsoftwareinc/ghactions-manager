@@ -17,6 +17,44 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+## 2026.3.0 - 2027-01-01
+
+### 🚀 Features
+
+- Workflows that declare `workflow_dispatch` without inputs, as `on: workflow_dispatch` or
+  `on: [push, workflow_dispatch]`, can be dispatched too, and get the gutter icon.
+- **Cancel** is also offered for a run that is still waiting to start (waiting, pending or requested).
+- Repository settings: saving or deleting a variable or secret no longer freezes the dialog while GitHub answers, and a
+  list that could not be loaded says why instead of looking empty.
+
+### 🐛 Bug Fixes
+
+- A "forbidden" answer from GitHub is no longer taken for a rate limit, which stopped all refreshing for up to an hour.
+- The jobs panel no longer stays empty after a single failed refresh.
+- The log of a job that finished while it was selected contains all of its steps, and the steps of a running job keep
+  up with it.
+- What a step logs in its last second is shown under that step, no longer under the next one.
+- The annotations above a log follow a change of the IDE's theme.
+- With GitHub accounts on several servers, the plugin's settings page shows the account each repository uses; it showed
+  the first one for all of them, and saved it. A login that exists on two servers stands for the one on the
+  repository's server.
+- Repository settings: an environment's deployments are listed newest first, and the caches table gives the key the
+  widest column.
+- A run that is run again is refreshed until its end, not only the first time.
+- An empty log is asked for again for every job, not only for the first one of the tab.
+- Runs with more than 100 jobs show all of them; artifacts, annotations, environments, variables and secrets are no
+  longer cut off after the first 10 or 30.
+- With several repositories in a project, switching the branch of one no longer changes the current-branch filter of the
+  others.
+- The project's own actions and reusable workflows are no longer reported as unknown after two hours, and actions from
+  github.com are found when a GitHub Enterprise account comes first. Checking them never opens a login dialog.
+- A group of jobs is shown as running until all of its jobs are done, and timed-out jobs look like failures.
+- Environments with a `/`, a space or another special character in their name can be opened, edited and deleted. Links
+  to
+  code on GitHub work for such branch and file names too.
+- The values of variables and secrets are no longer written to the IDE's debug log.
+- Consoles and job lists of runs looked at earlier no longer stay in memory until the tab is closed.
+
 ## 2026.2.4 - 2026-12-20
 
 ### 🐛 Bug Fixes
