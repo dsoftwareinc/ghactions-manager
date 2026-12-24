@@ -62,6 +62,10 @@ re-run/cancel, deployment approval, artifacts, repository settings) come with a 
 or fill [this form](https://docs.google.com/forms/d/e/1FAIpQLSe7Nmpz8UcjQh493pwMnuKCdM17uOqIdCOhwEjWUc77wzwrHg/viewform?usp=header)
 to receive a discount code.
 
+**Get a free 10-month license for a review.** Leave an honest review of the plugin on the
+[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/19347-github-actions-manager/reviews), good or bad, then
+email a link to your review to daniel@moransoftware.ca and I'll send you a code for a free 10-month license.
+
 ### Watch your workflows (free)
 
 - **Live runs list** that refreshes on its own (every 30 seconds by default), with one tab per repository in
@@ -308,7 +312,8 @@ gh extension install dsoftwareinc/gh-actions-manager
 - 🐛 Found a bug or have an idea? [Open an issue][issues].
 - 🔒 Security concern? See [SECURITY.md](SECURITY.md).
 - 📋 Release history: [CHANGELOG.md](CHANGELOG.md).
-- ⭐ If the plugin saves you time, a [Marketplace review][reviews] helps other developers find it.
+- ⭐ If the plugin saves you time, a [Marketplace review][reviews] helps other developers find it, and earns you a
+  free 10-month license: email a link to your review to daniel@moransoftware.ca.
 
 [marketplace]: https://plugins.jetbrains.com/plugin/19347-github-actions-manager
 
