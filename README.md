@@ -1,3 +1,7 @@
+> [!TIP]
+> **January 2027 only:** write a [Marketplace review][reviews] of the plugin and send the link to it to
+> [info@moransoftware.ca](mailto:info@moransoftware.ca), and you'll get a **free license for 10 months**.
+
 <h1 align="center">GitHub Actions Manager for JetBrains IDEs</h1>
 
 <p align="center">
@@ -59,7 +63,8 @@ server lives behind a VPN, this is the fastest way to follow a run or approve a 
 Viewing runs, jobs, and logs is **free, forever**. Advanced features (filtering by branch and more, dispatch,
 re-run/cancel, deployment approval, artifacts, repository settings) come with a license —
 [start a free 30-day trial on the JetBrains Marketplace](https://plugins.jetbrains.com/plugin/19347-github-actions-manager),
-or fill [this form](https://docs.google.com/forms/d/e/1FAIpQLSe7Nmpz8UcjQh493pwMnuKCdM17uOqIdCOhwEjWUc77wzwrHg/viewform?usp=header)
+or
+fill [this form](https://docs.google.com/forms/d/e/1FAIpQLSe7Nmpz8UcjQh493pwMnuKCdM17uOqIdCOhwEjWUc77wzwrHg/viewform?usp=header)
 to receive a discount code.
 
 **Get a free 10-month license for a review.** Leave an honest review of the plugin on the
@@ -139,35 +144,35 @@ A settings dialog for a repository's GitHub Actions configuration:
 
 ## Free vs. licensed at a glance
 
-|                                                                              | Free | Licensed |
-|------------------------------------------------------------------------------|:----:|:--------:|
-| Runs, jobs tree and step-by-step logs, with auto-refresh                     |  ✅   |    ✅     |
-| Filter runs (branch, actor, event, status, workflow, search) and defaults    |      |    ✅     |
-| Hover details                                                                |  ✅   |    ✅     |
-| Runs filtered to a commit or a workflow file                                |      |    ✅     |
-| Notifications for your branch's runs                                         |  ✅   |    ✅     |
-| Workflow-file checks: outdated / unknown actions, quick-fix                   |      |    ✅     |
-| Pin actions to a commit SHA, update all actions in a file or the project     |      |    ✅     |
-| Navigate from a `uses:` line to its action                                   |  ✅   |    ✅     |
-| GitHub Enterprise Server, HTTP proxy, custom token, account per repository   |  ✅   |    ✅     |
-| CI status of your branch in the status bar                                   |      |    ✅     |
-| Re-run (run / failed jobs / single job, with debug logging) and cancel       |      |    ✅     |
-| Cancel a branch's runs, delete a run, disable / enable a workflow            |      |    ✅     |
-| Dispatch workflows with inputs, on any branch or tag                         |      |    ✅     |
-| Warnings for secrets and variables that are not defined                      |      |    ✅     |
-| Approve or reject pending deployments                                        |      |    ✅     |
-| Job annotations with jump-to-source                                          |      |    ✅     |
-| Download artifacts                                                           |      |    ✅     |
-| Pull-request integration, link to file lines on GitHub                       |      |    ✅     |
-| Organization Actions dashboard                                               |      |    ✅     |
-| Repository settings: secrets, variables, environments, caches, runners, …    |      |    ✅     |
+|                                                                            | Free | Licensed |
+|----------------------------------------------------------------------------|:----:|:--------:|
+| Runs, jobs tree and step-by-step logs, with auto-refresh                   |  ✅  |    ✅    |
+| Filter runs (branch, actor, event, status, workflow, search) and defaults  |      |    ✅    |
+| Hover details                                                              |  ✅  |    ✅    |
+| Runs filtered to a commit or a workflow file                               |      |    ✅    |
+| Notifications for your branch's runs                                       |  ✅  |    ✅    |
+| Workflow-file checks: outdated / unknown actions, quick-fix                |      |    ✅    |
+| Pin actions to a commit SHA, update all actions in a file or the project   |      |    ✅    |
+| Navigate from a `uses:` line to its action                                 |  ✅  |    ✅    |
+| GitHub Enterprise Server, HTTP proxy, custom token, account per repository |  ✅  |    ✅    |
+| CI status of your branch in the status bar                                 |      |    ✅    |
+| Re-run (run / failed jobs / single job, with debug logging) and cancel     |      |    ✅    |
+| Cancel a branch's runs, delete a run, disable / enable a workflow          |      |    ✅    |
+| Dispatch workflows with inputs, on any branch or tag                       |      |    ✅    |
+| Warnings for secrets and variables that are not defined                    |      |    ✅    |
+| Approve or reject pending deployments                                      |      |    ✅    |
+| Job annotations with jump-to-source                                        |      |    ✅    |
+| Download artifacts                                                         |      |    ✅    |
+| Pull-request integration, link to file lines on GitHub                     |      |    ✅    |
+| Organization Actions dashboard                                             |      |    ✅    |
+| Repository settings: secrets, variables, environments, caches, runners, …  |      |    ✅    |
 
 The license is a JetBrains Marketplace subscription with a **30-day free trial** — [get it here][marketplace].
 
 ## Get started in a minute
 
-1. **Install**: <kbd>Settings</kbd> → <kbd>Plugins</kbd> → <kbd>Marketplace</kbd> → search for
-   **GitHub Actions Manager** → <kbd>Install</kbd>. Or use the [Marketplace page][marketplace].
+1. **Install**: <kbd>Settings</kbd> → <kbd>Plugins</kbd> → <kbd>Marketplace</kbd> → search for **GitHub Actions
+   Manager** → <kbd>Install</kbd>. Or use the [Marketplace page][marketplace].
 2. **Sign in**: if your GitHub account is already set up in <kbd>Settings</kbd> → <kbd>Version Control</kbd> →
    <kbd>GitHub</kbd>, there is nothing to do. Otherwise add it there, or paste a token in <kbd>Settings</kbd> →
    <kbd>Tools</kbd> → <kbd>GitHub Actions Manager</kbd>.
@@ -176,19 +181,19 @@ The license is a JetBrains Marketplace subscription with a **30-day free trial**
 
 ### Where to find things
 
-| You want to…                                | Do this                                                                                    |
-|---------------------------------------------|--------------------------------------------------------------------------------------------|
-| See all workflow runs                       | Open the tool window; filtering to your branch requires a license                          |
-| See the runs of one workflow                | With a license, open its file in `.github/workflows/`, or click **Show Runs** in its toolbar |
-| See the runs of a commit or pull request    | With a license, right-click it in the Git log or pull-request list → **Show in GitHub Actions** |
-| Re-run, cancel, delete, open in the browser | Right-click a run or a job                                                                  |
-| Know when your push is done                 | Nothing: a notification tells you, and with a license the status bar shows your branch's CI |
-| Pin or update the actions of a workflow     | With a license, <kbd>Alt+Enter</kbd> on a `uses:` line or **Tools → Update Outdated GitHub Actions in Project** |
-| Run a workflow by hand                    | **Run Workflow** in the file's toolbar, the gutter icon on `workflow_dispatch`, or the workflows button in the tool window |
-| Approve a deployment                      | Right-click a *waiting* run → **Review Pending Deployments**                              |
-| Download an artifact                      | Select a run, then the artifacts button next to the jobs                                  |
-| Edit secrets, variables, environments…    | The repository-settings button in the tool window                                         |
-| Share a link to some lines of code        | Right-click the editor gutter → **Create Link to GitHub Code**                            |
+| You want to…                                | Do this                                                                                                                    |
+|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|
+| See all workflow runs                       | Open the tool window; filtering to your branch requires a license                                                          |
+| See the runs of one workflow                | With a license, open its file in `.github/workflows/`, or click **Show Runs** in its toolbar                               |
+| See the runs of a commit or pull request    | With a license, right-click it in the Git log or pull-request list → **Show in GitHub Actions**                            |
+| Re-run, cancel, delete, open in the browser | Right-click a run or a job                                                                                                 |
+| Know when your push is done                 | Nothing: a notification tells you, and with a license the status bar shows your branch's CI                                |
+| Pin or update the actions of a workflow     | With a license, <kbd>Alt+Enter</kbd> on a `uses:` line or **Tools → Update Outdated GitHub Actions in Project**            |
+| Run a workflow by hand                      | **Run Workflow** in the file's toolbar, the gutter icon on `workflow_dispatch`, or the workflows button in the tool window |
+| Approve a deployment                        | Right-click a *waiting* run → **Review Pending Deployments**                                                               |
+| Download an artifact                        | Select a run, then the artifacts button next to the jobs                                                                   |
+| Edit secrets, variables, environments…      | The repository-settings button in the tool window                                                                          |
+| Share a link to some lines of code          | Right-click the editor gutter → **Create Link to GitHub Code**                                                             |
 
 ## A tour
 
@@ -277,8 +282,8 @@ repository:
 
 - A JetBrains IDE, version **2026.3** or later (IntelliJ IDEA, PyCharm, WebStorm, GoLand, PhpStorm, RubyMine, CLion,
   Rider, …). Older IDEs keep receiving the last compatible version from the Marketplace.
-- A GitHub account configured in the IDE, or a personal access token. A token needs access to the repository
-  (`repo` scope for a classic token); organization-level secrets, variables and runners need matching organization
+- A GitHub account configured in the IDE, or a personal access token. A token needs access to the repository (`repo`
+  scope for a classic token); organization-level secrets, variables and runners need matching organization
   permissions.
 
 ## FAQ
