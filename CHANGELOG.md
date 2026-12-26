@@ -17,7 +17,23 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
-## 2026.3.0 - 2027-01-01
+## 2026.3.1 - 2027-01-01
+
+### 🚀 Features
+
+- Filter a run's jobs by status (license required): a list of check boxes with the statuses its jobs have replaces
+  **Show InProgress Jobs First** (#321).
+
+### Improvements
+
+- Runs with hundreds of jobs open faster: jobs are loaded as you scroll down, and completed ones are not requested again
+  (#321).
+
+### 🐛 Bug Fixes
+
+- The jobs of a run that was run again on GitHub no longer show up next to those of the attempt before.
+
+## 2026.3.0 - 2027-12-25
 
 ### 🚀 Features
 
@@ -73,8 +89,8 @@ All notable changes to this project will be documented in this file.
 - **Actions dashboard** (license required): branch status, running and queued runs, and runners for the owner's 15 most
   recently pushed repositories.
 - **Deployments** in the repository settings (license required): what is live in each environment, and its history.
-- Job logs: **Next / Previous Error** (<kbd>F2</kbd> / <kbd>Shift+F2</kbd>), coloured error and warning markers,
-  **Show Timestamps**, **Copy Log** and **Save Full Log to File…**.
+- Job logs: **Next / Previous Error** (<kbd>F2</kbd> / <kbd>Shift+F2</kbd>), coloured error and warning markers, **Show
+  Timestamps**, **Copy Log** and **Save Full Log to File…**.
 
 ### 🐛 Bug Fixes
 
@@ -93,8 +109,8 @@ All notable changes to this project will be documented in this file.
 - A reference like `@v4.1.0` is outdated by minor and patch releases; `@v4` only by v5.
 - **Dispatch Workflow** dialog (license required): choose a branch or tag, start from the last inputs, and have fields
   checked before sending.
-- New run actions: **Rerun with Debug Logging**, **Cancel All Runs on Branch**, **Delete Workflow Run** and
-  **Disable / Enable Workflow**.
+- New run actions: **Rerun with Debug Logging**, **Cancel All Runs on Branch**, **Delete Workflow Run** and **Disable /
+  Enable Workflow**.
 
 ### 🐛 Bug Fixes
 

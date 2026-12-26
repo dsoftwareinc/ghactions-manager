@@ -144,6 +144,7 @@ A settings dialog for a repository's GitHub Actions configuration:
 |----------------------------------------------------------------------------|:----:|:--------:|
 | Runs, jobs tree and step-by-step logs, with auto-refresh                   |  ✅  |    ✅    |
 | Filter runs (branch, actor, event, status, workflow, search) and defaults  |      |    ✅    |
+| Filter a run's jobs by status                                              |      |    ✅    |
 | Hover details                                                              |  ✅  |    ✅    |
 | Runs filtered to a commit or a workflow file                               |      |    ✅    |
 | Notifications for your branch's runs                                       |  ✅  |    ✅    |
