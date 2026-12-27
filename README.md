@@ -105,6 +105,11 @@ to receive a discount code.
 
 ### Across repositories (license required)
 
+- **Repositories that are not in the project**: right-click a tab of the tool window → **View GitHub Actions
+  for a Repository That Is Not in Project**, paste a link to the repository (or enter its server, owner and name)
+  and pick the account to view it with. It gets a tab next to the project's own, and is remembered for the project.
+  Workflow files and annotations open on GitHub, since there is no local copy, and workflows can't be dispatched from
+  there.
 - **Actions dashboard** for the organization (or user) that owns the repository: which of its recently pushed
   repositories have a failing default branch (or any other branch you choose), where runs are in progress or waiting for
   a runner, and whether the self-hosted runners are online, busy or offline. Double-click a repository to list the runs
@@ -161,6 +166,7 @@ A settings dialog for a repository's GitHub Actions configuration:
 | Job annotations with jump-to-source                                        |      |    ✅    |
 | Download artifacts                                                         |      |    ✅    |
 | Pull-request integration, link to file lines on GitHub                     |      |    ✅    |
+| View repositories that are not in the project                              |      |    ✅    |
 | Organization Actions dashboard                                             |      |    ✅    |
 | Repository settings: secrets, variables, environments, caches, runners, …  |      |    ✅    |
 
@@ -184,6 +190,7 @@ The license is a JetBrains Marketplace subscription with a **30-day free trial**
 | See the runs of one workflow                | With a license, open its file in `.github/workflows/`, or click **Show Runs** in its toolbar                               |
 | See the runs of a commit or pull request    | With a license, right-click it in the Git log or pull-request list → **Show in GitHub Actions**                            |
 | Re-run, cancel, delete, open in the browser | Right-click a run or a job                                                                                                 |
+| See the runs of any other repository        | With a license, right-click a tab of the tool window → **View GitHub Actions for a Repository That Is Not in Project**     |
 | Know when your push is done                 | Nothing: a notification tells you, and with a license the status bar shows your branch's CI                                |
 | Pin or update the actions of a workflow     | With a license, <kbd>Alt+Enter</kbd> on a `uses:` line or **Tools → Update Outdated GitHub Actions in Project**            |
 | Run a workflow by hand                      | **Run Workflow** in the file's toolbar, the gutter icon on `workflow_dispatch`, or the workflows button in the tool window |
@@ -241,6 +248,13 @@ organization's self-hosted runners. Double-click a repository to list its runs i
 failed on a failing branch; pick another branch to see its status instead:
 
 <img src="docs/dashboard.gif" alt="Opening the Actions dashboard of an organization, double-clicking a repository to list its queued run, and choosing a branch of another one" width="820"/>
+
+### Repositories that are not in the project
+
+Paste a link to any repository your account can see, and its runs, jobs and logs get a tab next to the project's own. A
+run with hundreds of jobs loads them as you scroll:
+
+<img src="docs/view-other-repository.gif" alt="Right-clicking a tab of the tool window, pasting the link of Vampire/setup-wsl in the dialog, testing and adding it, and scrolling through a run of its new tab until all 500 jobs are loaded" width="820"/>
 
 ### Workflow file checks
 

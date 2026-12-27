@@ -21,17 +21,18 @@ All notable changes to this project will be documented in this file.
 
 ### 🚀 Features
 
-- Filter a run's jobs by status (license required): a list of check boxes with the statuses its jobs have replaces
-  **Show InProgress Jobs First** (#321).
+- View a repository that is not in the project (license required): right-click a tab of the tool window →
+  **View GitHub Actions for a Repository That Is Not in Project**.
+- Filter a run's jobs by status (license required), in place of **Show InProgress Jobs First** (#321).
 
 ### Improvements
 
-- Runs with hundreds of jobs open faster: jobs are loaded as you scroll down, and completed ones are not requested again
-  (#321).
+- Runs with hundreds of jobs open faster: jobs load as you scroll, and completed ones are not requested again (#321).
+- The jobs panel shows a progress stripe while loading.
 
 ### 🐛 Bug Fixes
 
-- The jobs of a run that was run again on GitHub no longer show up next to those of the attempt before.
+- The jobs of a run's earlier attempt no longer show up next to those of its re-run.
 
 ## 2026.3.0 - 2027-12-25
 
