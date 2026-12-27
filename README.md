@@ -254,7 +254,7 @@ failed on a failing branch; pick another branch to see its status instead:
 Paste a link to any repository your account can see, and its runs, jobs and logs get a tab next to the project's own. A
 run with hundreds of jobs loads them as you scroll:
 
-<img src="docs/view-other-repository.gif" alt="Right-clicking a tab of the tool window, pasting the link of Vampire/setup-wsl in the dialog, testing and adding it, and scrolling through a run of its new tab until all 500 jobs are loaded" width="820"/>
+<img src="docs/view-other-repository.gif" alt="Right-clicking a tab of the tool window, pasting the link of Vampire/setup-wsl in the dialog, testing and adding it, and scrolling to the bottom of a run's jobs in its new tab, which loads the next 100" width="820"/>
 
 ### Workflow file checks
 
