@@ -34,7 +34,7 @@ All notable changes to this project will be documented in this file.
 
 - The jobs of a run's earlier attempt no longer show up next to those of its re-run.
 
-## 2026.3.0 - 2027-12-25
+## 2026.3.0 - 2026-12-25
 
 ### 🚀 Features
 
