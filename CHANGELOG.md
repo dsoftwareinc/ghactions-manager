@@ -32,6 +32,11 @@ All notable changes to this project will be documented in this file.
 
 ### 🐛 Bug Fixes
 
+- The toolbar above workflow files no longer appears on other files in `.github/workflows`, such as a README or a
+  `.main.kts` script (#322).
+
+### 🐛 Bug Fixes
+
 - The jobs of a run's earlier attempt no longer show up next to those of its re-run.
 
 ## 2026.3.0 - 2026-12-25
