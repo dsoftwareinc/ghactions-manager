@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Actions Manager for JetBrains IDEs</title>
+<meta name="description" content="Watch workflow runs, read step-by-step logs, re-run, dispatch, approve deployments and manage secrets without leaving IntelliJ IDEA, PyCharm, WebStorm and the other JetBrains IDEs.">
+<link rel="canonical" href="https://dsoftwareinc.github.io/ghactions-manager/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GitHub Actions Manager for JetBrains IDEs">
+<meta property="og:description" content="Your CI, one tool window away. Runs, logs, dispatch, deployments, secrets and more, inside your IDE.">
+<meta property="og:url" content="https://dsoftwareinc.github.io/ghactions-manager/">
+<meta property="og:image" content="https://dsoftwareinc.github.io/ghactions-manager/site/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="site/fonts/JetBrainsMono-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<a class="skip" href="#logs">Skip to the features</a>
+
+<header class="hero">
+  <nav class="bar" aria-label="Main">
+    <a class="brand" href="#top">GitHub Actions Manager</a>
+    <span class="bar-links">
+      <a href="#logs">Features</a>
+      <a href="#compare">Free or licensed</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/dsoftwareinc/ghactions-manager">GitHub</a>
+    </span>
+  </nav>
+  <div class="hero-text" id="top">
+    <h1>Your CI, one tool window away.</h1>
+    <p class="lead">GitHub Actions Manager puts your workflow runs, their logs and the controls for them inside IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider and the other JetBrains IDEs.</p>
+    <p class="actions">
+      <a class="button" href="https://plugins.jetbrains.com/plugin/19347-github-actions-manager">Install from the Marketplace</a>
+      <a class="button quiet" href="https://youtu.be/NvfbHxwo79k">Watch the demo on YouTube</a>
+    </p>
+    <p class="fine">Watching runs, jobs and logs is free, with no time limit. The licensed features have a 30-day free trial. Downloaded more than 860,000 times.</p>
+  </div>
+</header>
+
+<figure class="hero-shot">
+  <video data-auto muted loop playsinline preload="metadata" width="1100" height="786" poster="site/hero.webp" src="site/hero.mp4" aria-label="Clicking the gutter icon on workflow_dispatch, dispatching the workflow on main, and the new run appearing at the top of the runs list below the editor"></video>
+  <figcaption>Run a workflow from its own file, and the new run shows up in the list below the editor.</figcaption>
+</figure>
+
+<main class="layout">
+  <aside class="run" aria-label="Features">
+    <p class="run-count" id="run-count">What it does</p>
+    <ol id="jobs">
+      <li><a href="#logs">Read runs and logs</a></li>
+      <li><a href="#failures">Find out what failed</a></li>
+      <li><a href="#control">Re-run, cancel, dispatch</a></li>
+      <li><a href="#deployments">Approve deployments</a></li>
+      <li><a href="#workflow-files">Fix workflow files</a></li>
+      <li><a href="#settings">Manage secrets and settings</a></li>
+      <li><a href="#organization">Watch every repository</a></li>
+      <li><a href="#layout">Fit it to your IDE</a></li>
+      <li><a href="#network">Work behind a VPN</a></li>
+    </ol>
+  </aside>
+
+  <div class="sections">
+
+    <section id="logs">
+      <h2>Read runs and logs like code</h2>
+      <p>Pick a run to see its jobs, and a job to see its log. The log opens in an editor console, split into steps that fold, so a thousand lines of setup stay out of your way.</p>
+      <figure><video data-auto muted loop playsinline preload="none" width="1100" height="786" poster="site/logs.webp" src="site/logs.mp4" aria-label="Selecting a workflow run, one of its jobs and a step of the log, then switching the IDE from the dark to the light theme"></video></figure>
+      <dl>
+        <div><dt>Live list of runs <i class="free">Free</i></dt><dd>It refreshes on its own, every 30 seconds by default, with a tab for each repository of the project.</dd></div>
+        <div><dt>Jobs as a tree <i class="free">Free</i></dt><dd>Matrix and reusable-workflow jobs sit under their parent, and each group shows one combined status.</dd></div>
+        <div><dt>Search and jump to errors <i class="free">Free</i></dt><dd>Search with <kbd>⌘F</kbd> or <kbd>Ctrl+F</kbd>. Errors and warnings are coloured, and <kbd>F2</kbd> goes to the next error.</dd></div>
+        <div><dt>Copy or save the full log <i class="free">Free</i></dt><dd>Turn on timestamps or soft-wrap, then copy the whole log or save it to a file.</dd></div>
+        <div><dt>Details on hover <i class="free">Free</i></dt><dd>See what triggered a run, its attempt and duration, and a job’s runner, labels, branch and commit.</dd></div>
+        <div><dt>Filters <i>License</i></dt><dd>Filter runs by branch, actor, event, status and workflow, or follow the branch you have checked out. Filter a run’s jobs by status.</dd></div>
+      </dl>
+    </section>
+
+    <section id="failures">
+      <h2>Go from a red build to the failed step in one click</h2>
+      <p>The status bar shows the CI of your branch. When it turns red, click it: the failed job opens at its failed step, with its annotations above the log.</p>
+      <figure><video data-auto muted loop playsinline preload="none" width="1100" height="786" poster="site/failed-run.webp" src="site/failed-run.mp4" aria-label="The status-bar CI widget turning red on a branch with a failed workflow, and a click on it opening the failed job at its failed step"></video></figure>
+      <dl>
+        <div><dt>Notifications <i class="free">Free</i></dt><dd>Get told when a run of your branch fails, and when all the runs of a push have passed.</dd></div>
+        <div><dt>Branch status in the status bar <i>License</i></dt><dd>Passed, failed or still running, visible while you type.</dd></div>
+        <div><dt>Annotations <i>License</i></dt><dd>Failures, warnings and notices are listed above the log. Click one to open the file at that line.</dd></div>
+        <div><dt>Runs of a commit or pull request <i>License</i></dt><dd>Go from a commit in the Git log or from a pull request to its runs, and from a run back to its pull request.</dd></div>
+      </dl>
+    </section>
+
+    <section id="control">
+      <h2>Re-run, cancel and dispatch from the IDE</h2>
+      <p>Click the icon next to <code>workflow_dispatch</code> and fill in a form with the right control for each input: a dropdown for a choice, a checkbox for a boolean. It runs on the branch or tag you pick and remembers what you sent last time.</p>
+      <figure><video data-auto muted loop playsinline preload="none" width="1100" height="792" poster="site/dispatch.webp" src="site/dispatch.mp4" aria-label="Clicking the gutter icon on workflow_dispatch and filling in the Dispatch Workflow dialog: a server image from a dropdown, and a checkbox for coverage"></video></figure>
+      <dl>
+        <div><dt>Re-run what you need <i>License</i></dt><dd>A whole run, only its failed jobs, or a single job, with debug logging when you want to see what the runner is doing.</dd></div>
+        <div><dt>Cancel <i>License</i></dt><dd>Stop one run, or every unfinished run of a branch at once.</dd></div>
+        <div><dt>Download artifacts <i>License</i></dt><dd>List a run’s artifacts and download them, with progress and a way to cancel.</dd></div>
+        <div><dt>Tidy up <i>License</i></dt><dd>Delete a run with its logs and artifacts, or disable a workflow and enable it again later.</dd></div>
+      </dl>
+    </section>
+
+    <section id="deployments">
+      <h2>Approve a deployment where you are</h2>
+      <p>Right-click a run that is waiting for review, then approve or reject its pending deployments. You don’t have to find the run on GitHub first.</p>
+      <figure><video data-auto muted loop playsinline preload="none" width="1198" height="350" poster="site/approve.webp" src="site/approve.mp4" aria-label="Choosing Review Pending Deployments on a waiting run, and the notification that the deployments have been approved"></video></figure>
+      <dl>
+        <div><dt>Review pending deployments <i>License</i></dt><dd>Approve or reject from the tool window.</dd></div>
+        <div><dt>See what is live <i>License</i></dt><dd>Check what each environment is running now, and its deployment history.</dd></div>
+      </dl>
+    </section>
+
+    <section id="workflow-files">
+      <h2>Catch workflow mistakes before you push</h2>
+      <p>Outdated actions are highlighted in the editor. Press <kbd>Alt+Enter</kbd> to move to the latest version, or to pin the action to its commit SHA.</p>
+      <figure><video data-auto muted loop playsinline preload="none" width="1100" height="786" poster="site/workflow-files.webp" src="site/workflow-files.mp4" aria-label="Updating actions/checkout from v6 to v7, re-pinning a SHA-pinned action to its latest release, and pinning an action to its commit SHA from the Alt+Enter menu"></video></figure>
+      <dl>
+        <div><dt>Outdated and unknown actions <i>License</i></dt><dd>Updates keep the precision you chose: <code>@v4</code> follows major versions, <code>@v4.1.0</code> follows every patch.</dd></div>
+        <div><dt>Update everything at once <i>License</i></dt><dd>Bump every outdated action in a file or in the whole project, as one step you can undo.</dd></div>
+        <div><dt>Undefined secrets and variables <i>License</i></dt><dd>A typo like <code>secrets.DEPLOY_KEX</code> gets a warning when no secret of that name exists.</dd></div>
+        <div><dt>Follow a <code>uses:</code> line <i class="free">Free</i></dt><dd>Go to the action’s repository, or to the file of a local action or reusable workflow.</dd></div>
+      </dl>
+    </section>
+
+    <section id="settings">
+      <h2>Manage secrets, variables and environments</h2>
+      <p>A settings dialog covers a repository’s whole Actions configuration. Secret values are encrypted on your machine before they are uploaded, and can be replaced but never read back.</p>
+      <figure><video data-auto muted loop playsinline preload="none" width="1100" height="814" poster="site/repository-settings.webp" src="site/repository-settings.mp4" aria-label="The repository settings dialog: the caches with their sizes, an environment with its protection rules and deployment branches, what is deployed to each environment, and the repository's secrets"></video></figure>
+      <dl>
+        <div><dt>Secrets and variables <i>License</i></dt><dd>Add, edit and delete them for a repository or its organization.</dd></div>
+        <div><dt>Environments <i>License</i></dt><dd>Create and delete environments, edit their variables, review protection rules, and choose which branches and tags may deploy.</dd></div>
+        <div><dt>Caches <i>License</i></dt><dd>Browse them by branch with their sizes, and delete the stale ones.</dd></div>
+        <div><dt>Concurrency groups <i>License</i></dt><dd>See which runs hold a group and which are waiting for it.</dd></div>
+        <div><dt>Runners <i>License</i></dt><dd>List the organization’s GitHub-hosted and self-hosted runners.</dd></div>
+        <div><dt>Collaborators <i>License</i></dt><dd>View, add and remove them.</dd></div>
+      </dl>
+    </section>
+
+    <section id="organization">
+      <h2>Watch every repository, not only this one</h2>
+      <p>The dashboard lists an organization’s most recently pushed repositories. You see which default branches are failing, where runs are in progress or queued, and whether your self-hosted runners are online.</p>
+      <figure><video data-auto muted loop playsinline preload="none" width="1100" height="786" poster="site/dashboard.webp" src="site/dashboard.mp4" aria-label="Opening the Actions dashboard of an organization, double-clicking a repository to list its queued run, and choosing a branch of another one"></video></figure>
+      <dl>
+        <div><dt>Actions dashboard <i>License</i></dt><dd>Double-click a repository to list its unfinished runs and what failed. Pick another branch to see its status instead.</dd></div>
+        <div><dt>Repositories outside the project <i>License</i></dt><dd>Paste a link to any repository your account can see, and it gets a tab of its own.</dd></div>
+      </dl>
+      <figure><video data-auto muted loop playsinline preload="none" width="1100" height="746" poster="site/other-repository.webp" src="site/other-repository.mp4" aria-label="Pasting the link of a repository in the dialog, testing and adding it, and scrolling through the jobs of a run in its new tab"></video>
+      <figcaption>A repository from outside the project, with a run of 500 jobs that load as you scroll.</figcaption></figure>
+    </section>
+
+    <section id="layout" class="split">
+      <div>
+        <h2>Fit it to your IDE</h2>
+        <p>Dock the tool window at the bottom or stack it in a sidebar. It uses the IDE’s own components, so it follows your theme, light or dark.</p>
+        <dl>
+          <div><dt>Layout and refresh <i class="free">Free</i></dt><dd>Choose how the panels are arranged and how often runs refresh.</dd></div>
+          <div><dt>An account for each repository <i class="free">Free</i></dt><dd>Use the GitHub accounts already in your IDE, or a token of your own.</dd></div>
+          <div><dt>Links to lines on GitHub <i>License</i></dt><dd>Select lines in any file and create a GitHub link to them.</dd></div>
+        </dl>
+      </div>
+      <figure><video data-auto muted loop playsinline preload="none" width="720" height="1004" poster="site/sidebar.webp" src="site/sidebar.mp4" aria-label="The tool window docked to the side, with the runs above the jobs and the jobs above the log"></video></figure>
+    </section>
+
+    <section id="network">
+      <h2>Work behind a VPN, a proxy or your own server</h2>
+      <p>GitHub Enterprise Server works next to GitHub.com, through the network settings your IDE already has. All of this is part of the free version.</p>
+      <dl>
+        <div><dt>Your network settings</dt><dd>HTTP proxies, including ones that need a login, and the server certificates your IDE trusts.</dd></div>
+        <div><dt>Your token stays with GitHub</dt><dd>It is sent to your GitHub server only, not to the storage hosts that serve logs and artifacts.</dd></div>
+        <div><dt>Light on the API</dt><dd>Finished runs are not requested again, and a rate limit pauses refreshing until it resets.</dd></div>
+        <div><dt>No tracking</dt><dd>No analytics and no third-party services. The plugin talks to GitHub and nothing else.</dd></div>
+      </dl>
+    </section>
+  </div>
+</main>
+
+<section class="wide" id="compare">
+  <h2>What is free, and what needs a license</h2>
+  <p>Watching is free. Filtering, checking workflow files and acting on GitHub come with a license.</p>
+  <div class="tiers">
+    <div>
+      <h3>Free, with no time limit</h3>
+      <ul>
+        <li>Runs, jobs and step-by-step logs, refreshed automatically</li>
+        <li>Details on hover</li>
+        <li>Notifications for the runs of your branch</li>
+        <li>Navigation from a <code>uses:</code> line to its action</li>
+        <li>GitHub Enterprise Server and HTTP proxies</li>
+        <li>An account for each repository, or your own token</li>
+      </ul>
+      <p><a class="button" href="https://plugins.jetbrains.com/plugin/19347-github-actions-manager">Install the plugin</a></p>
+    </div>
+    <div>
+      <h3>With a license, all of that and</h3>
+      <ul class="two">
+        <li>Filters for runs and jobs</li>
+        <li>Branch status in the status bar</li>
+        <li>Annotations that open the source</li>
+        <li>Re-run, cancel and delete</li>
+        <li>Dispatch with inputs</li>
+        <li>Artifact downloads</li>
+        <li>Deployment approvals</li>
+        <li>Workflow-file checks and fixes</li>
+        <li>Pinning actions to a commit</li>
+        <li>Undefined secret warnings</li>
+        <li>Pull request and commit links</li>
+        <li>Secrets, variables, environments, caches and runners</li>
+        <li>Organization dashboard</li>
+        <li>Repositories outside the project</li>
+      </ul>
+      <p><a class="button" href="https://plugins.jetbrains.com/plugin/19347-github-actions-manager/pricing">See pricing on the Marketplace</a></p>
+      <p class="fine">The license is a JetBrains Marketplace subscription with a 30-day free trial.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wide" id="install">
+  <h2>Set it up in a minute</h2>
+  <ol class="steps">
+    <li><h3>Install the plugin</h3><p>In your IDE, open Settings, then Plugins, then Marketplace. Search for <b>GitHub Actions Manager</b> and click Install.</p></li>
+    <li><h3>Check your GitHub account</h3><p>If your account is already in the IDE’s GitHub settings, there is nothing to do. If not, add it there or paste a token in the plugin’s settings.</p></li>
+    <li><h3>Open the tool window</h3><p>Open a project cloned from GitHub, press <kbd>Ctrl+Alt+G</kbd> and pick a run.</p></li>
+  </ol>
+  <p>You need a JetBrains IDE, version 2026.3 or later. Older IDEs get the last version that supports them.</p>
+</section>
+
+<section class="wide" id="terminal">
+  <h2>Away from the IDE?</h2>
+  <p>The free, open-source <a href="https://github.com/dsoftwareinc/gh-actions-manager">gh actions-manager</a> extension brings failed runs, step-by-step logs, deployment approvals and artifacts to your terminal.</p>
+  <pre tabindex="0"><code>gh extension install dsoftwareinc/gh-actions-manager</code></pre>
+</section>
+
+<footer>
+  <p>GitHub Actions Manager is made by D Software Inc. It is not affiliated with GitHub or JetBrains.</p>
+  <p class="foot-links">
+    <a href="https://plugins.jetbrains.com/plugin/19347-github-actions-manager">Marketplace</a>
+    <a href="https://github.com/dsoftwareinc/ghactions-manager#readme">Documentation</a>
+    <a href="https://github.com/dsoftwareinc/ghactions-manager/blob/master/CHANGELOG.md">What’s new</a>
+    <a href="https://github.com/dsoftwareinc/ghactions-manager/issues">Report an issue</a>
+    <a href="https://github.com/dsoftwareinc/ghactions-manager/blob/master/SECURITY.md">Security</a>
+  </p>
+</footer>
+<script src="site/page.js"></script>
+</body>
+</html>
