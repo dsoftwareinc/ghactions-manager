@@ -19,7 +19,7 @@
 <p align="center">
   <a href="https://plugins.jetbrains.com/plugin/19347-github-actions-manager"><b>Install from the Marketplace</b></a>
   &nbsp;·&nbsp;
-  <a href="https://youtu.be/nFrs8W2gSC8">Watch the demo</a>
+  <a href="https://youtu.be/NvfbHxwo79k">Watch the demo</a>
   &nbsp;·&nbsp;
   <a href="CHANGELOG.md">What's new</a>
   &nbsp;·&nbsp;
